@@ -4,8 +4,6 @@ from django.contrib.auth.decorators import login_required
 from django.contrib.auth.models import User
 from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.forms import UserCreationForm
-import csv
-from .forms import CSVUploadForm
 
 # Create your views here.
 
@@ -32,7 +30,7 @@ def loginPage(request):
             messages.error(request, 'Username OR password does not exist')
             
     context = {'page': page}
-    return render(request, 'infocampboard/login.html', context)
+    return render(request, 'Frontend/login.html', context)
 
 def logoutPage(request):
     logout(request)
@@ -40,21 +38,7 @@ def logoutPage(request):
 
 @login_required(login_url='login')
 def realTime(request):
-    return render(request, 'infocampboard/dashboard.html')
+    return render(request, 'Frontend/dashboard.html')
 
 def documentation(request):
-    return render(request, 'infocampboard/docu.html')
-
-def upload(request):
-    data = []
-    if request.method == "POST":
-        form = CSVUploadForm(request.POST, request.FILES)
-        if form.is_valid():
-            csv_file = request.FILES['csv_file']
-            decoded_file = csv_file.read().decode('utf-8').splitlines()
-            reader = csv.DictReader(decoded_file, delimiter=';')
-            for row in reader:
-                data.append(row)
-    else:
-        form = CSVUploadForm()
-    return render(request, 'infocampboard/upload.html', {'form': form, 'data': data})
+    return render(request, 'Frontend/docu.html')
