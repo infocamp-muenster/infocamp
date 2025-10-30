@@ -52,7 +52,7 @@ class Database:
         tunnel2 = SSHTunnelForwarder(
             ('localhost', 2222),
             ssh_username='db_user',
-            ssh_password='sKje0#db_pw',
+            ssh_password='db_pw',
             remote_bind_address=('localhost', 9200),
             local_bind_address=('localhost', 9200)
         )
