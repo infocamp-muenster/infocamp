@@ -36,8 +36,8 @@ class SSHTunnelThread(threading.Thread):
 
         tunnel2 = SSHTunnelForwarder(
             ('localhost', 2222),
-            ssh_username='infoadmin',
-            ssh_password='sKje0#4tZWw9h!',
+            ssh_username='db_user',
+            ssh_password='db_pw',
             remote_bind_address=('localhost', 9200),
             local_bind_address=('localhost', 9200)
         )
